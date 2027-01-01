@@ -21,6 +21,7 @@ def make_forecaster(y):
 	(lambda t: 100 + t ** 2 - 0.02 * t ** 3, 3, ['t', 't^2', 't^3']),
 	(lambda t: 100 * np.log(t), 2, ['lnt']),
 	(lambda t: 100 * np.log(t) ** 2, 2, ['lnt', 'lnt^2']),
+	(lambda t: 100 * np.log(t) ** 3, 3, ['lnt', 'lnt^2', 'lnt^3']),
 ])
 def test_keeps_winning_trend(curve, order, expected):
 	t = np.arange(1, 121)
