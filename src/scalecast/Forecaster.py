@@ -805,10 +805,10 @@ class Forecaster(Forecaster_parent):
                     pwr = int(best_trend.split('^')[-1])
                     if best_trend.startswith('ln'):
                         f.add_poly_terms('lnt',pwr=pwr)
-                        trend_regressors += ['lnt^' + str(pwr) for i in range(2,pwr+1)]
+                        trend_regressors += ['lnt^' + str(i) for i in range(2,pwr+1)]
                     else:
                         f.add_poly_terms('t',pwr=pwr)
-                        trend_regressors += ['t^' + str(pwr) for i in range(2,pwr+1)]
+                        trend_regressors += ['t^' + str(i) for i in range(2,pwr+1)]
 
             seas_regressors = []
             if best_seasonality is not None:
@@ -960,7 +960,7 @@ class Forecaster(Forecaster_parent):
             if max_trend_poly_order > 1:
                 for i in range(2,max_trend_poly_order+1):
                     f1.add_poly_terms('t',pwr=i)
-                    trend_metrics['t' + str(i)] = self._Xvar_select_forecast(
+                    trend_metrics['t^' + str(i)] = self._Xvar_select_forecast(
                         f=f1,
                         estimator=trend_estimator,
                         monitor=monitor,
@@ -984,7 +984,7 @@ class Forecaster(Forecaster_parent):
                 if max_trend_poly_order > 1:
                     for i in range(2,max_trend_poly_order+1):
                         f2.add_poly_terms('lnt',pwr=i)
-                        trend_metrics['lnt' + str(i)] = self._Xvar_select_forecast(
+                        trend_metrics['lnt^' + str(i)] = self._Xvar_select_forecast(
                             f=f2,
                             estimator=trend_estimator,
                             monitor=monitor,
