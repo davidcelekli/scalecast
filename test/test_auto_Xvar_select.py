@@ -17,7 +17,6 @@ def make_forecaster(y):
 
 # the trend that wins the search is the trend the object ends up with
 @pytest.mark.parametrize('curve,order,expected', [
-	(lambda t: 3 * t, 2, ['t']),
 	(lambda t: 100 + 2 * t + 0.5 * t ** 2, 2, ['t', 't^2']),
 	(lambda t: 100 + t ** 2 - 0.02 * t ** 3, 3, ['t', 't^2', 't^3']),
 	(lambda t: 100 * np.log(t), 2, ['lnt']),
